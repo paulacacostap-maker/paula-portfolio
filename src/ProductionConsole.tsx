@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./ProductionConsole.css";
 
 import campaignImage from "./assets/Projects__2png.png";
@@ -17,7 +17,7 @@ type Props = {
   onBack: () => void;
 };
 
-const areas = [
+const productAreas = [
   {
     id: "projects",
     number: "01",
@@ -77,89 +77,102 @@ const areas = [
   },
 ];
 
-function LaptopMockup({
+const findings = [
+  {
+    number: "01",
+    title: "Information was spread across different tools.",
+    body: "Teams needed to navigate multiple tools and disconnected information sources to complete their daily activities.",
+    opportunity:
+      "Create a centralized workspace that brings essential information and workflows together.",
+    tag: "CENTRALIZATION",
+  },
+  {
+    number: "02",
+    title: "Teams needed better project visibility.",
+    body: "Understanding project status, progress and ongoing activities needed to be easier across teams and stakeholders.",
+    opportunity:
+      "Make project information, status and activities easier to discover and understand.",
+    tag: "VISIBILITY",
+  },
+  {
+    number: "03",
+    title: "Asset management and creative review needed better integration.",
+    body: "Managing creative assets and reviewing content were connected activities that needed a more cohesive experience.",
+    opportunity:
+      "Connect asset management and creative review within the production workflow.",
+    tag: "CONNECTED WORKFLOWS",
+  },
+];
+
+function ImageButton({
   src,
   alt,
   onClick,
   className = "",
+  label = "EXPLORE IMAGE",
 }: {
   src: string;
   alt: string;
   onClick: () => void;
   className?: string;
+  label?: string;
 }) {
   return (
     <button
-      className={`pc-laptop-button ${className}`}
+      type="button"
+      className={`pc-image-button ${className}`}
       onClick={onClick}
       aria-label={`Enlarge ${alt}`}
     >
-      <div className="pc-laptop">
-        <div className="pc-laptop-screen">
-          <span className="pc-laptop-camera" />
-          <img src={src} alt={alt} />
-        </div>
-        <div className="pc-laptop-base">
-          <span />
-        </div>
-      </div>
-      <span className="pc-image-caption">EXPLORE INTERFACE ↗</span>
+      <span className="pc-image-frame">
+        <img src={src} alt={alt} loading="lazy" />
+        <span className="pc-image-zoom" aria-hidden="true">
+          ↗
+        </span>
+      </span>
+      <span className="pc-image-action">{label} ↗</span>
     </button>
   );
 }
 
-function DiscoveryImage({
-  src,
-  alt,
-  label,
-  description,
-  onClick,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  label: string;
-  description: string;
-  onClick: () => void;
-  className?: string;
-}) {
+function SectionIndex({ number, label }: { number: string; label: string }) {
   return (
-    <button
-      className={`pc-discovery-card ${className}`}
-      onClick={onClick}
-      aria-label={`Enlarge ${alt}`}
-    >
-      <div className="pc-discovery-image">
-        <img src={src} alt={alt} />
-        <span className="pc-discovery-zoom">↗</span>
-      </div>
-      <div className="pc-discovery-caption">
-        <span>{label}</span>
-        <small>{description}</small>
-      </div>
-    </button>
+    <div className="pc-section-index">
+      <span>{number}</span>
+      <small>{label}</small>
+    </div>
   );
 }
 
 export default function ProductionConsole({ onBack }: Props) {
-  const [zoom, setZoom] = useState<string | null>(null);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  const [zoom, setZoom] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+
+  const openImage = (src: string, alt: string) => setZoom({ src, alt });
+
+  const closeImage = () => setZoom(null);
 
   return (
     <main className="pc">
-      <nav className="pc-nav">
-        <button onClick={onBack} className="pc-back">
-          ← <span>Back to portfolio</span>
+      <nav className="pc-nav" aria-label="Project navigation">
+        <button type="button" onClick={onBack} className="pc-back">
+          <span>←</span>
+          <span>Back to portfolio</span>
         </button>
 
         <span className="pc-nav-center">
           SELECTED WORK <i>/</i> 01
         </span>
 
-        <a href="mailto:hello@paulacosta.co">LET'S TALK ↗</a>
+        <a href="mailto:hello@paulacosta.co">LET&apos;S TALK ↗</a>
       </nav>
 
-      {/* HERO */}
-
+      {/* 01 — HERO */}
       <header className="pc-hero">
         <div className="pc-hero-top">
           <span>OMNICOM</span>
@@ -186,12 +199,25 @@ export default function ProductionConsole({ onBack }: Props) {
           </div>
         </div>
 
-        <LaptopMockup
-          src={campaignImage}
-          alt="Production Console campaign interface"
-          onClick={() => setZoom(campaignImage)}
-          className="pc-hero-laptop"
-        />
+        <div className="pc-hero-device">
+          <div className="pc-device-screen">
+            <ImageButton
+              src={campaignImage}
+              alt="Production Console campaign interface"
+              onClick={() =>
+                openImage(
+                  campaignImage,
+                  "Production Console campaign interface",
+                )
+              }
+              className="pc-hero-image"
+              label="EXPLORE INTERFACE"
+            />
+          </div>
+          <div className="pc-device-base">
+            <span />
+          </div>
+        </div>
 
         <div className="pc-meta-grid">
           <div>
@@ -213,13 +239,9 @@ export default function ProductionConsole({ onBack }: Props) {
         </div>
       </header>
 
-      {/* OVERVIEW */}
-
+      {/* 02 — OVERVIEW */}
       <section className="pc-section" id="overview">
-        <div className="pc-section-index">
-          <span>01</span>
-          <small>THE OVERVIEW</small>
-        </div>
+        <SectionIndex number="01" label="THE OVERVIEW" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">ABOUT THE PRODUCT</p>
@@ -252,21 +274,21 @@ export default function ProductionConsole({ onBack }: Props) {
             </p>
           </div>
 
-          <LaptopMockup
+          <ImageButton
             src={overviewImage}
             alt="Production Console overview dashboard"
-            onClick={() => setZoom(overviewImage)}
+            onClick={() =>
+              openImage(overviewImage, "Production Console overview dashboard")
+            }
+            className="pc-wide-image"
+            label="EXPLORE OVERVIEW"
           />
         </div>
       </section>
 
-      {/* CHALLENGE */}
-
-      <section className="pc-section pc-section-soft">
-        <div className="pc-section-index">
-          <span>02</span>
-          <small>THE CHALLENGE</small>
-        </div>
+      {/* 03 — CHALLENGE */}
+      <section className="pc-section pc-section-soft" id="challenge">
+        <SectionIndex number="02" label="THE CHALLENGE" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">THE CONTEXT</p>
@@ -314,66 +336,326 @@ export default function ProductionConsole({ onBack }: Props) {
         </div>
       </section>
 
-      {/* DISCOVERY: IDEATION & INTERVIEWS */}
-
-      <section className="pc-section pc-discovery-section">
-        <div className="pc-section-index">
-          <span>03</span>
-          <small>DISCOVERY</small>
-        </div>
+      {/* 04 — DISCOVERY */}
+      <section className="pc-section" id="discovery">
+        <SectionIndex number="03" label="DISCOVERY & RESEARCH" />
 
         <div className="pc-section-content">
-          <p className="pc-kicker">IDEATION & INTERVIEWS</p>
+          <p className="pc-kicker">INTERVIEWS, IDEATION & BENCHMARK</p>
 
           <h2>
             Start with the people and
-            <em> the ideas.</em>
+            <em> the existing landscape.</em>
           </h2>
 
           <p className="pc-lead">
-            The discovery phase combined conversations with practitioners and
-            collaborative ideation. These activities helped explore the
-            operational context, understand different perspectives and frame
-            opportunities for the platform.
+            The discovery phase combined stakeholder and practitioner
+            conversations, collaborative ideation and competitive benchmarking.
+            These activities helped explore the operational context, understand
+            different perspectives and identify opportunities for the platform.
           </p>
 
           <div className="pc-discovery-grid">
-            <DiscoveryImage
-              src={ideationImage}
-              alt="Production Console ideation board in Figma"
-              label="01 / IDEATION"
-              description="Collaborative exploration and early product concepts"
-              onClick={() => setZoom(ideationImage)}
-              className="pc-ideation-board"
-            />
+            <article className="pc-research-card">
+              <ImageButton
+                src={interviewsImage}
+                alt="Production Console interviews"
+                onClick={() =>
+                  openImage(interviewsImage, "Production Console interviews")
+                }
+                label="VIEW RESEARCH"
+              />
 
-            <DiscoveryImage
-              src={interviewsImage}
-              alt="Production Console practitioner interview"
-              label="02 / INTERVIEWS"
-              description="Conversations with practitioners and stakeholders"
-              onClick={() => setZoom(interviewsImage)}
-              className="pc-interviews-board"
-            />
+              <div className="pc-card-copy">
+                <small>01 / INTERVIEWS</small>
+                <h3>Understand the people behind the workflow.</h3>
+                <p>
+                  Conversations with stakeholders and practitioners to gather
+                  perspectives, expectations and operational needs.
+                </p>
+              </div>
+            </article>
+
+            <article className="pc-research-card">
+              <ImageButton
+                src={ideationImage}
+                alt="Production Console ideation board"
+                onClick={() =>
+                  openImage(ideationImage, "Production Console ideation board")
+                }
+                label="VIEW IDEATION"
+              />
+
+              <div className="pc-card-copy">
+                <small>02 / IDEATION</small>
+                <h3>Explore possible experience directions.</h3>
+                <p>
+                  Collaborative exploration to frame opportunities and consider
+                  how different activities could connect.
+                </p>
+              </div>
+            </article>
           </div>
 
-          <div className="pc-discovery-note">
-            <span>DISCOVERY PROCESS</span>
+          <div className="pc-benchmark-panel">
+            <div>
+              <small>03 / COMPETITIVE BENCHMARK</small>
+              <h3>Learn from the product landscape.</h3>
+            </div>
+
             <p>
-              From individual perspectives to shared opportunities for the
-              product experience.
+              Reviewing comparable products and interaction patterns helped
+              inform the exploration of navigation, content organization and
+              collaboration experiences.
+            </p>
+
+            <span className="pc-note">
+              Add your original benchmark references or comparison board here if
+              you want to show the specific products reviewed.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 — RESEARCH FINDINGS */}
+      <section className="pc-section pc-section-soft" id="findings">
+        <SectionIndex number="04" label="RESEARCH FINDINGS" />
+
+        <div className="pc-section-content">
+          <p className="pc-kicker">KEY INSIGHTS</p>
+
+          <h2>
+            Three challenges. One opportunity to
+            <em> rethink the experience.</em>
+          </h2>
+
+          <p className="pc-lead">
+            Research pointed to recurring challenges across creative operations,
+            highlighting opportunities to improve visibility, accessibility and
+            collaboration.
+          </p>
+
+          <div className="pc-findings">
+            {findings.map((finding) => (
+              <article className="pc-finding" key={finding.number}>
+                <div className="pc-finding-top">
+                  <span>{finding.number} / INSIGHT</span>
+                  <small>{finding.tag}</small>
+                </div>
+
+                <h3>{finding.title}</h3>
+                <p>{finding.body}</p>
+
+                <div className="pc-opportunity">
+                  <small>DESIGN OPPORTUNITY</small>
+                  <p>{finding.opportunity}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="pc-statement">
+            <small>KEY TAKEAWAY</small>
+            <p>
+              From disconnected activities to a connected creative operations
+              experience.
             </p>
           </div>
         </div>
       </section>
 
-      {/* SOLUTION */}
+      {/* 06 — PRODUCT STRATEGY */}
+      <section className="pc-section" id="strategy">
+        <SectionIndex number="05" label="PRODUCT STRATEGY" />
 
-      <section className="pc-section pc-section-navy">
-        <div className="pc-section-index">
-          <span>04</span>
-          <small>THE SOLUTION</small>
+        <div className="pc-section-content">
+          <p className="pc-kicker">EXPERIENCE DIRECTION</p>
+
+          <h2>
+            Turning complex workflows into a
+            <em> connected product experience.</em>
+          </h2>
+
+          <p className="pc-lead">
+            I contributed to defining the product structure and UX solutions,
+            translating research findings and stakeholder needs into a more
+            cohesive creative operations platform.
+          </p>
+
+          <div className="pc-strategy-list">
+            <article>
+              <span>01</span>
+              <div>
+                <h3>Centralize the experience</h3>
+                <p>
+                  Bring essential information and workflows into a more unified
+                  workspace.
+                </p>
+              </div>
+            </article>
+
+            <article>
+              <span>02</span>
+              <div>
+                <h3>Improve project visibility</h3>
+                <p>
+                  Create clearer ways to navigate projects, understand their
+                  status and access relevant information.
+                </p>
+              </div>
+            </article>
+
+            <article>
+              <span>03</span>
+              <div>
+                <h3>Connect creative workflows</h3>
+                <p>
+                  Create stronger connections between asset management, content
+                  production and creative review.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div className="pc-architecture">
+            <p className="pc-kicker">PRODUCT STRUCTURE · CONCEPTUAL VIEW</p>
+
+            <div className="pc-architecture-root">
+              <strong>PRODUCTION CONSOLE</strong>
+              <span>Connected creative operations platform</span>
+            </div>
+
+            <div className="pc-architecture-branches">
+              <article>
+                <span>01</span>
+                <h3>Projects</h3>
+                <p>Project visibility</p>
+              </article>
+
+              <article>
+                <span>02</span>
+                <h3>Assets</h3>
+                <p>Asset management</p>
+              </article>
+
+              <article>
+                <span>03</span>
+                <h3>Content</h3>
+                <p>Content access</p>
+              </article>
+
+              <article>
+                <span>04</span>
+                <h3>Creative Review</h3>
+                <p>Creative collaboration</p>
+              </article>
+            </div>
+
+            <small className="pc-note">
+              Conceptual representation of the experience areas shown in this
+              case study, not a technical system architecture.
+            </small>
+          </div>
         </div>
+      </section>
+
+      {/* 07 — UX EXPLORATION */}
+      <section className="pc-section pc-section-navy" id="ux-exploration">
+        <SectionIndex number="06" label="UX EXPLORATION" />
+
+        <div className="pc-section-content">
+          <p className="pc-kicker">DESIGN PROCESS</p>
+
+          <h2>
+            From complexity
+            <em> to clarity.</em>
+          </h2>
+
+          <p className="pc-lead">
+            I translated product requirements and research insights into
+            information structures, wireframes and interface explorations.
+            Through iterative design, I explored ways to simplify complex
+            workflows and create a consistent experience across the platform.
+          </p>
+
+          <div className="pc-process-grid">
+            <article>
+              <span>01</span>
+              <h3>Structure</h3>
+              <p>Information architecture and workflow organization.</p>
+            </article>
+
+            <article>
+              <span>02</span>
+              <h3>Explore</h3>
+              <p>Wireframes, interface directions and design alternatives.</p>
+            </article>
+
+            <article>
+              <span>03</span>
+              <h3>Refine</h3>
+              <p>High-fidelity UI and interaction patterns.</p>
+            </article>
+          </div>
+
+          <div className="pc-exploration-feature">
+            <div className="pc-exploration-copy">
+              <small>01 / EARLY EXPLORATION</small>
+              <h3>Exploring the product structure.</h3>
+              <p>
+                Early explorations helped translate complex requirements into
+                clearer navigation patterns, functional structures and potential
+                workflow directions.
+              </p>
+            </div>
+
+            <ImageButton
+              src={ideationImage}
+              alt="Early Production Console design exploration"
+              onClick={() =>
+                openImage(
+                  ideationImage,
+                  "Early Production Console design exploration",
+                )
+              }
+              label="ENLARGE EXPLORATION"
+            />
+          </div>
+
+          <div className="pc-exploration-feature pc-exploration-reverse">
+            <div className="pc-exploration-copy">
+              <small>02 / HIGH-FIDELITY DESIGN</small>
+              <h3>Refining the interface experience.</h3>
+              <p>
+                I refined layouts, information hierarchy and interface patterns
+                to balance information density, usability and visual consistency
+                across the product.
+              </p>
+            </div>
+
+            <ImageButton
+              src={overviewImage}
+              alt="Production Console high fidelity overview"
+              onClick={() =>
+                openImage(
+                  overviewImage,
+                  "Production Console high fidelity overview",
+                )
+              }
+              label="ENLARGE INTERFACE"
+            />
+          </div>
+
+          <p className="pc-note">
+            Replace or supplement these images with your original wireframe and
+            high-fidelity exploration frames from Figma where available.
+          </p>
+        </div>
+      </section>
+
+      {/* 08 — FINAL PRODUCT EXPERIENCE */}
+      <section className="pc-section pc-section-navy" id="solution">
+        <SectionIndex number="07" label="FINAL PRODUCT EXPERIENCE" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">THE PRODUCT EXPERIENCE</p>
@@ -390,10 +672,11 @@ export default function ProductionConsole({ onBack }: Props) {
           </p>
 
           <div className="pc-areas">
-            {areas.map((area) => (
+            {productAreas.map((area) => (
               <article className="pc-area" key={area.id}>
                 <div className="pc-area-heading">
                   <span>{area.number}</span>
+
                   <div>
                     <h3>{area.title}</h3>
                     <p>{area.intro}</p>
@@ -408,19 +691,33 @@ export default function ProductionConsole({ onBack }: Props) {
                   ))}
                 </ul>
 
-                <LaptopMockup
-                  src={area.image}
-                  alt={`${area.title} interface`}
-                  onClick={() => setZoom(area.image)}
-                />
+                <div className="pc-area-device">
+                  <div className="pc-area-screen">
+                    <ImageButton
+                      src={area.image}
+                      alt={`${area.title} interface`}
+                      onClick={() =>
+                        openImage(area.image, `${area.title} interface`)
+                      }
+                      label="EXPLORE INTERFACE"
+                    />
+                  </div>
+                  <div className="pc-area-base">
+                    <span />
+                  </div>
+                </div>
 
                 {area.extra && (
                   <div className="pc-area-extra">
                     <p className="pc-kicker">ANOTHER PRODUCT VIEW</p>
-                    <LaptopMockup
+
+                    <ImageButton
                       src={area.extra}
                       alt="Additional Projects interface"
-                      onClick={() => setZoom(area.extra!)}
+                      onClick={() =>
+                        openImage(area.extra!, "Additional Projects interface")
+                      }
+                      label="EXPLORE PROJECT DETAILS"
                     />
                   </div>
                 )}
@@ -430,13 +727,9 @@ export default function ProductionConsole({ onBack }: Props) {
         </div>
       </section>
 
-      {/* DESIGN APPROACH */}
-
-      <section className="pc-section">
-        <div className="pc-section-index">
-          <span>05</span>
-          <small>DESIGN APPROACH</small>
-        </div>
+      {/* 09 — DESIGN APPROACH */}
+      <section className="pc-section" id="design-approach">
+        <SectionIndex number="08" label="DESIGN APPROACH" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">UI & SYSTEM THINKING</p>
@@ -457,11 +750,13 @@ export default function ProductionConsole({ onBack }: Props) {
               <h3>Clarity</h3>
               <p>Make complex information easier to scan and understand.</p>
             </article>
+
             <article>
               <small>02</small>
               <h3>Consistency</h3>
               <p>Build familiar patterns across different product areas.</p>
             </article>
+
             <article>
               <small>03</small>
               <h3>Context</h3>
@@ -471,13 +766,9 @@ export default function ProductionConsole({ onBack }: Props) {
         </div>
       </section>
 
-      {/* DESIGN SYSTEM */}
-
-      <section className="pc-section">
-        <div className="pc-section-index">
-          <span>06</span>
-          <small>DESIGN SYSTEM & COMPONENT LIBRARY</small>
-        </div>
+      {/* 10 — DESIGN SYSTEM */}
+      <section className="pc-section" id="design-system">
+        <SectionIndex number="09" label="DESIGN SYSTEM" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">SPLASH DESIGN SYSTEM</p>
@@ -493,47 +784,46 @@ export default function ProductionConsole({ onBack }: Props) {
             needs of the product.
           </p>
 
-          <div>
-            <DiscoveryImage
-              src={designSystem1}
-              alt="Splash Design System component library"
-              label="Splash Design System"
-              description="Shared styles and reusable components."
-              onClick={() => setZoom(designSystem1)}
-            />
+          <ImageButton
+            src={designSystem1}
+            alt="Splash Design System component library"
+            onClick={() =>
+              openImage(designSystem1, "Splash Design System component library")
+            }
+            className="pc-wide-image"
+            label="EXPLORE DESIGN SYSTEM"
+          />
+
+          <div className="pc-component-copy">
+            <p className="pc-kicker">COMPONENT DESIGN & SYSTEM EVOLUTION</p>
+
+            <p className="pc-lead">
+              As part of the Production Console design team, I collaborated on
+              the design and evolution of key UI components, including Asset
+              Cards, Project Cards, Side Navigation and Side Panels. Together,
+              we explored component variations, interaction states, behaviors
+              and documentation to support consistency across the product.
+            </p>
           </div>
 
-          <p className="pc-kicker" style={{ marginTop: "48px" }}>
-            COMPONENT DESIGN & SYSTEM EVOLUTION
-          </p>
-
-          <p className="pc-lead">
-            As part of the Production Console design team, I collaborated on the
-            design and evolution of key UI components, including Asset Cards,
-            Project Cards, Side Navigation, and Side Panels. Together, we
-            explored component variations, interaction states, behaviors, and
-            documentation to support consistency across the product.
-          </p>
-
-          <div>
-            <DiscoveryImage
-              src={designSystem2}
-              alt="Production Console component documentation"
-              label="Production Console Components"
-              description="Component variations, states and documentation created collaboratively by the design team."
-              onClick={() => setZoom(designSystem2)}
-            />
-          </div>
+          <ImageButton
+            src={designSystem2}
+            alt="Production Console component documentation"
+            onClick={() =>
+              openImage(
+                designSystem2,
+                "Production Console component documentation",
+              )
+            }
+            className="pc-wide-image"
+            label="EXPLORE COMPONENT LIBRARY"
+          />
         </div>
       </section>
 
-      {/* OUTCOME */}
-
-      <section className="pc-section pc-section-soft">
-        <div className="pc-section-index">
-          <span>06</span>
-          <small>OUTCOME</small>
-        </div>
+      {/* 11 — OUTCOME & LEARNINGS */}
+      <section className="pc-section pc-section-soft" id="outcome">
+        <SectionIndex number="10" label="OUTCOME & LEARNINGS" />
 
         <div className="pc-section-content">
           <p className="pc-kicker">LOOKING BACK</p>
@@ -585,11 +875,19 @@ export default function ProductionConsole({ onBack }: Props) {
               not reported project results.
             </p>
           </div>
+
+          <div className="pc-learnings">
+            <small>KEY LEARNING</small>
+            <p>
+              Designing for complex operations requires more than organizing
+              screens. It means understanding how people, information and
+              workflows connect across the entire experience.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* FOOTER */}
-
       <footer className="pc-footer">
         <p>OMNICOM · PRODUCTION CONSOLE</p>
 
@@ -597,30 +895,43 @@ export default function ProductionConsole({ onBack }: Props) {
           Thank you<span>.</span>
         </h2>
 
-        <div>
+        <div className="pc-footer-bottom">
           <span>Paula Acosta · Product Designer</span>
-          <button onClick={onBack}>BACK TO PORTFOLIO ↑</button>
+
+          <button type="button" onClick={onBack}>
+            BACK TO PORTFOLIO ↑
+          </button>
+
           <a href="mailto:hello@paulacosta.co">GET IN TOUCH ↗</a>
         </div>
       </footer>
 
       {/* IMAGE LIGHTBOX */}
-
       {zoom && (
         <div
           className="pc-lightbox"
-          onClick={() => setZoom(null)}
+          onClick={closeImage}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") closeImage();
+          }}
           role="presentation"
         >
-          <button onClick={() => setZoom(null)} aria-label="Close image">
+          <button
+            type="button"
+            onClick={closeImage}
+            aria-label="Close enlarged image"
+            className="pc-lightbox-close"
+          >
             ×
           </button>
+
           <img
-            src={zoom}
-            alt="Expanded Production Console visual"
+            src={zoom.src}
+            alt={zoom.alt}
             onClick={(event) => event.stopPropagation()}
           />
-          <span>CLICK OUTSIDE TO CLOSE</span>
+
+          <span>CLICK OUTSIDE OR PRESS ESC TO CLOSE</span>
         </div>
       )}
     </main>

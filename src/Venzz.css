@@ -1,0 +1,292 @@
+
+
+
+body:has(.venzz-page) {
+  margin: 0;
+  background: #080808;
+}
+
+#root:has(.venzz-page) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+
+
+.venzz-page {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #080808;
+  color: #f3f3f3;
+  padding: 0 7%;
+  font-family: inherit;
+}
+
+
+.venzz-nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #252525;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.venzz-back,
+.venzz-outro button {
+  background: none;
+  border: 0;
+  color: #aaa;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.venzz-back:hover,
+.venzz-outro button:hover {
+  color: white;
+}
+
+.venzz-hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 8%;
+  padding: 90px 0;
+}
+
+.venzz-eyebrow {
+  color: #858585;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+.venzz-hero h1 {
+  font-size: clamp(80px, 12vw, 160px);
+  letter-spacing: -10px;
+  line-height: 0.95;
+  margin: 35px 0;
+  font-weight: 500;
+}
+
+.venzz-hero h1 span {
+  color: #a78bfa;
+}
+
+.venzz-hero h2,
+.venzz-section h2,
+.venzz-outro h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+  font-weight: 400;
+  max-width: 650px;
+}
+
+.venzz-hero-copy > p,
+.venzz-section > p,
+.venzz-outro > p {
+  color: #929292;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 530px;
+}
+
+
+.venzz-hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 540px;
+  width: 100%;
+}
+
+.venzz-hero-image img {
+  width: auto;
+  height: 520px;
+  max-width: 100%;
+  object-fit: contain;
+  border: 9px solid #242424;
+  border-radius: 42px;
+  background: #111;
+  box-shadow:
+    0 0 0 2px #555,
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+
+.venzz-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
+  padding: 32px 0;
+}
+
+.venzz-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.venzz-meta span {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.venzz-meta strong {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.venzz-section {
+  padding: 130px 0;
+}
+
+.venzz-section h2 {
+  margin: 28px 0;
+}
+
+.venzz-screen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px 35px;
+  margin-top: 75px;
+}
+
+
+.venzz-screen {
+  background: radial-gradient(ellipse at center, #202020 0%, #101010 75%);
+  border: 1px solid #292929;
+  border-radius: 16px;
+  padding: 45px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 570px;
+}
+
+.venzz-screen img {
+  display: block;
+  height: 450px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: #111;
+  border: 9px solid #242424;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 2px #555,
+    0 20px 55px rgba(0, 0, 0, 0.55);
+}
+
+.venzz-hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 540px;
+  width: 100%;
+}
+
+.venzz-hero-image img {
+  height: 520px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border: 9px solid #242424;
+  border-radius: 42px;
+  box-shadow:
+    0 0 0 2px #555,
+    0 25px 70px rgba(0, 0, 0, 0.6);
+}
+
+
+
+.venzz-screen-grid article > span {
+  display: block;
+  color: #a78bfa;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.venzz-screen-grid h3 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.venzz-screen-grid article > p {
+  color: #888;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+.venzz-outro {
+  padding: 110px 0 140px;
+  border-top: 1px solid #292929;
+}
+
+.venzz-outro button {
+  margin-top: 35px;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 14px 22px;
+}
+
+@media (max-width: 760px) {
+  .venzz-page {
+    padding: 0 6%;
+  }
+
+  .venzz-nav {
+    font-size: 8px;
+  }
+
+  .venzz-hero {
+    grid-template-columns: 1fr;
+    padding: 70px 0;
+    gap: 25px;
+  }
+
+  .venzz-hero h1 {
+    font-size: 100px;
+    letter-spacing: -6px;
+  }
+
+  .venzz-hero-image {
+    min-height: 300px;
+  }
+
+  .venzz-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .venzz-section {
+    padding: 85px 0;
+  }
+
+  .venzz-screen-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .venzz-screen {
+    min-height: 350px;
+    padding: 20px;
+  }
+}

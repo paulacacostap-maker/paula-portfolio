@@ -3,10 +3,11 @@ import "./App.css";
 
 import ProductionConsole from "./ProductionConsole";
 import ActiFlow from "./ActiFlow";
+import Venzz from "./Venzz";
+import dashboard from "./assets/2.png";
 
 import productionImage from "./assets/Manage Assets.png";
 import actiflowImage from "./assets/Execution Workspace Ideas 4.png";
-import SplineHero from "./components/SplineHero";
 
 function useDemoVisibility() {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -31,6 +32,7 @@ function useDemoVisibility() {
 function App() {
   const [showProduction, setShowProduction] = useState(false);
   const [showActiFlow, setShowActiFlow] = useState(false);
+  const [showVenzz, setShowVenzz] = useState(false);
 
   const productionDemo = useDemoVisibility();
   const actiflowDemo = useDemoVisibility();
@@ -43,27 +45,46 @@ function App() {
     return <ActiFlow onBack={() => setShowActiFlow(false)} />;
   }
 
+  if (showVenzz) {
+    return <Venzz onBack={() => setShowVenzz(false)} />;
+  }
+
   return (
     <main className="portfolio" id="top">
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <a href="#top" className="logo">
           PAULA COSTA<span>®</span>
         </a>
 
         <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="mailto:hello@paulacosta.co">Contact ↗</a>
+          <a href="#work">01 Work</a>
+          <a href="#about">02 About</a>
+          <a href="mailto:hello@paulacosta.co">03 Contact ↗</a>
         </div>
       </nav>
 
       <header className="hero">
-        <SplineHero />
+        <div className="hero-content">
+          <p className="eyebrow">INDEPENDENT PRODUCT DESIGNER · COLOMBIA</p>
 
-        <div className="hero-bottom">
-          <a href="#work" className="work-link">
-            Explore selected work ↓
-          </a>
+          <h1>
+            Designing digital
+            <br />
+            products with
+            <br />
+            <span>purpose & clarity.</span>
+          </h1>
+
+          <div className="hero-description">
+            <p>
+              I'm Paula, a Product Designer focused on turning complex problems
+              into thoughtful digital experiences.
+            </p>
+
+            <a href="#work" className="work-link">
+              Explore selected work ↓
+            </a>
+          </div>
         </div>
 
         <div className="hero-index">
@@ -86,8 +107,6 @@ function App() {
             Product design · UI · Digital experiences
           </p>
         </div>
-
-        {/* PROJECT 01 — PRODUCTION CONSOLE */}
 
         <article
           className="project project-production"
@@ -162,8 +181,6 @@ function App() {
           </div>
         </article>
 
-        {/* PROJECT 02 — ACTIFLOW */}
-
         <article
           className="project project-actiflow"
           onClick={() => setShowActiFlow(true)}
@@ -175,6 +192,7 @@ function App() {
           }}
           role="button"
           tabIndex={0}
+          aria-label="Explore ActiFlow"
         >
           <div className="project-visual actiflow-visual">
             <div className="visual-topline">
@@ -224,6 +242,46 @@ function App() {
             <span className="project-arrow">↗</span>
           </div>
         </article>
+
+        <article
+          className="project project-venzz"
+          onClick={() => setShowVenzz(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setShowVenzz(true);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label="Explore Venzz"
+        >
+          <div className="project-visual">
+            <div className="visual-topline">
+              <span>03 / FINTECH · MOBILE PRODUCT</span>
+              <span>VENZZ</span>
+            </div>
+            <div className="venzz-home-stage">
+              <div className="venzz-iphone">
+                <div className="venzz-iphone-screen">
+                  <img src={dashboard} alt="Venzz contractor dashboard" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="project-info">
+            <div>
+              <p className="project-category">FINTECH · PROJECT MANAGEMENT</p>
+              <h3>Venzz</h3>
+              <p className="project-description">
+                Designing a mobile experience to simplify job management and
+                milestone-based payments.
+              </p>
+            </div>
+            <span className="project-arrow">↗</span>
+          </div>
+        </article>
       </section>
 
       <section id="about" className="about-section">
@@ -252,14 +310,95 @@ function App() {
         </div>
       </section>
 
-      <footer className="portfolio-footer">
-        <a href="#top" className="logo">
-          PAULA COSTA<span>®</span>
-        </a>
+      <footer className="contact-footer" id="contact">
+        <div className="footer-wave">
+          <svg
+            viewBox="0 0 1200 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="waveGradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#777777" />
+                <stop offset="48%" stopColor="#e0e0e0" />
+                <stop offset="100%" stopColor="#777777" />
+              </linearGradient>
+            </defs>
 
-        <span>© 2026</span>
+            <path
+              d="M0 90 H300 C420 90 470 5 600 90 S780 175 900 90 H1200"
+              stroke="url(#waveGradient)"
+              strokeWidth="1.5"
+              fill="none"
+            />
 
-        <a href="mailto:hello@paulacosta.co">LET'S TALK ↗</a>
+            <path
+              d="M0 90 H300 C430 90 470 45 600 90 S770 135 900 90 H1200"
+              stroke="#8d8d8d"
+              strokeWidth="1"
+              fill="none"
+            />
+
+            <path
+              d="M0 90 H300 C430 90 470 135 600 90 S770 45 900 90 H1200"
+              stroke="#bfc0c2"
+              strokeWidth="1"
+              fill="none"
+              opacity="0.7"
+            />
+
+            <path
+              d="M0 90 H300 C420 90 470 -5 600 90 S780 185 900 90 H1200"
+              stroke="#777777"
+              strokeWidth="0.8"
+              fill="none"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
+
+        <div className="footer-content">
+          <div className="footer-note">
+            <span>PRODUCT DESIGN · AI · SAAS</span>
+            <p>
+              Designing thoughtful digital experiences for complex problems.
+            </p>
+          </div>
+
+          <div className="footer-message">
+            <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
+            <h2>
+              Let's create
+              <br />
+              something meaningful.
+            </h2>
+          </div>
+
+          <div className="footer-contact">
+            <span>CONTACT</span>
+
+            <a href="mailto:hello@paulacosta.co">hello@paulacosta.co ↗</a>
+
+            <div className="footer-socials">
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+              <a href="https://paulacosta.co" target="_blank" rel="noreferrer">
+                Portfolio ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <a href="#top">PAULA COSTA®</a>
+          <span>BASED IN COLOMBIA</span>
+          <span>© 2026</span>
+        </div>
       </footer>
     </main>
   );

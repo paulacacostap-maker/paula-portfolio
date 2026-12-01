@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./ActiFlow.css";
 
 import executionImage from "./assets/Execution Workspace Ideas 4.png";
@@ -42,6 +42,9 @@ function Laptop({
 }
 
 export default function ActiFlow({ onBack }: Props) {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [activeRole, setActiveRole] = useState<"owner" | "viewer">("owner");
   const [zoom, setZoom] = useState<string | null>(null);
 
